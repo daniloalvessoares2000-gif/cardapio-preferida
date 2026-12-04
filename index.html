@@ -293,6 +293,30 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
 .facts li{font-size:.74rem;padding:5px 9px}
 .cta{flex-wrap:nowrap}.cta .btn{flex:1;min-width:0;padding:0 8px;font-size:.92rem;gap:6px}
 .hero{min-height:400px!important}
+
+.sec-note{color:var(--yellow)!important;font-weight:700!important}
+.bordabar{padding-top:16px}
+.bordabar h2{margin:0 0 10px;font:400 1.3rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--yellow)}
+.bordabar h2 small{font:600 .72rem var(--body);letter-spacing:.06em;color:var(--muted);text-transform:none}
+.bchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:2px 16px 4px 0}
+.bchips::-webkit-scrollbar{display:none}
+.bch{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:92px;min-height:56px;padding:6px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 1.02rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.bch small{font:700 .72rem/1 var(--body);color:var(--yellow)}
+.bch.on{background:var(--grad);color:#2B1200;border-color:transparent;box-shadow:0 3px 0 #9A4A08}
+.bch.on small{color:#2B1200}
+#bnote:empty{display:none}
+.pixbox{margin:12px 0;padding:14px;border-radius:14px;background:rgba(255,197,61,.08);border:1.5px solid rgba(255,197,61,.45);display:grid;gap:8px}
+.pixbox[hidden]{display:none}
+.pixbox h4{margin:0;font:400 1.1rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--yellow)}
+.pixkey{font-size:1.05rem;word-break:break-word}
+.pixbox small{color:var(--muted);font-weight:600}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tch{min-height:40px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 .86rem var(--body)}
+.tch.on{background:var(--grad);color:#2B1200;border-color:transparent}
+#f-troco.bad .tchips{outline:2px solid #FF6B5A;outline-offset:4px;border-radius:12px}
+.feest{margin:-4px 0 8px;font-weight:700}
+.feest.ok{color:#9BE7A6}.feest.far,.feest.err{color:#FFB4A6}.feest.loading{color:var(--muted)}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}.addr{display:grid;gap:0}.two-f>.field{min-width:0}
 @media (min-width:700px){.hero{min-height:480px!important}}
 </style>
 </head>
@@ -309,10 +333,10 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
   <div class="wrap hero-in">
     <p class="eyebrow"><span>Pizzaria &amp; Esfiharia</span><i></i><span>Ricarte</span></p>
     <h1 id="logo">Preferida</h1>
-    <p class="lema">Nós confiamos em Deus !!!</p>
+    <p class="lema">Nós confiamos em Deus!!!</p>
     <ul class="facts">
       <li>Entrega a partir de <b>R$ 4,00</b></li>
-      <li>Entrega em <b>40 a 50 min</b></li>
+      <li>Entrega em <b>40 a 50 min</b> após a confirmação</li>
       <li>Dinheiro, cartão, <b>Pix</b> e <b>VR benefícios</b></li>
       <li>2 pizzas = <b>refri 2 L grátis</b></li>
     </ul>
@@ -340,6 +364,11 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
 </nav>
 
 <main class="wrap">
+  <section class="bordabar" id="bordabar" aria-label="Escolha a borda">
+    <h2>Escolha a borda <small>(opcional)</small></h2>
+    <div class="bchips" id="bchips"></div>
+    <p class="mini" id="bnote"></p>
+  </section>
   <div class="quick" id="quick">
     <h2>O que você quer comer hoje?</h2>
     <div class="qrow" id="qrow"></div>
@@ -348,7 +377,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
   <div id="secs"></div>
   <div class="empty" id="empty">
     <h3>Não achamos esse sabor</h3>
-    <p>Pergunte pelo WhatsApp, a gente pode ter fora do cardápio.</p>
+    <p>Pergunte pelo WhatsApp: podemos ter esse sabor fora do cardápio.</p>
     <a class="btn wa" id="wa-empty" href="https://wa.me/5511983291978" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
   </div>
 </main>
@@ -363,13 +392,13 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
       </div>
       <div class="fcard">
         <h3>Horários</h3>
-        <p><b>Pizzaria:</b> terça a quinta e domingo, 18h às 23:30. Sexta e sábado, 18h às 00:30.</p>
+        <p><b>Pizzaria:</b> terça a quinta e domingo, das 18h às 23h30. Sexta e sábado, das 18h às 0h30.</p>
         <p><b>Lanchonete:</b> terça a domingo, a partir das 12h.</p>
         <p>Abrimos nas vésperas e feriados.</p>
       </div>
       <div class="fcard">
         <h3>Entrega e pagamento</h3>
-        <p>Taxa de entrega a partir de <b>R$ 4,00</b>.</p>
+        <p>Taxa de entrega de <b>R$ 4,00 a R$ 10,00</b>, conforme a distância. Não entregamos acima de 6 km.</p>
         <p>Aceitamos dinheiro, cartão de crédito e débito, Pix e VR benefícios.</p>
       </div>
       <div class="fcard">
@@ -422,12 +451,20 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
       <p class="mini" id="ct-adnote" hidden>Adicional de ingrediente: + R$ 10,00 · Pizza de 3 sabores: vale a maior + R$ 4,00. Escreva na observação da pizza; confirmamos o valor no WhatsApp.</p>
       <div class="grp"><h4>Como você quer receber?</h4>
         <div class="opts two">
-          <label class="opt"><input type="radio" name="c-mode" value="entrega" checked><span><b>Entrega</b><small>Taxa a partir de R$ 4,00</small></span></label>
+          <label class="opt"><input type="radio" name="c-mode" value="entrega" checked><span><b>Entrega</b><small>Taxa conforme a distância</small></span></label>
           <label class="opt"><input type="radio" name="c-mode" value="retirada"><span><b>Retirar aqui</b><small>Rua Piraquara, 385</small></span></label>
         </div>
       </div>
       <label class="field" id="f-name"><span>Seu nome</span><input id="c-name" autocomplete="name" placeholder="Como podemos te chamar?"></label>
-      <label class="field" id="f-end"><span>Endereço de entrega</span><textarea id="c-end" rows="2" autocomplete="street-address" placeholder="Rua, número, bairro e complemento"></textarea></label>
+      <div id="f-end" class="addr">
+        <label class="field" id="f-rua"><span>Rua</span><input id="c-rua" autocomplete="address-line1" placeholder="Ex.: Rua das Flores"></label>
+        <div class="two-f">
+          <label class="field" id="f-num"><span>Número</span><input id="c-num" inputmode="numeric" autocomplete="off" placeholder="Ex.: 123"></label>
+          <label class="field" id="f-comp"><span>Complemento (opcional)</span><input id="c-comp" autocomplete="off" placeholder="Ex.: apto 12"></label>
+        </div>
+        <label class="field" id="f-bairro"><span>Bairro</span><input id="c-bairro" autocomplete="off" placeholder="Ex.: Jardim Nordeste"></label>
+      </div>
+      <p class="mini feest" id="fee-status" hidden></p>
       <label class="field" id="f-ref"><span>Observação do endereço</span><textarea id="c-ref" rows="2" maxlength="160" placeholder="Ex.: casa azul, casa verde, portão amarelo"></textarea></label>
       <div class="grp"><h4>Pagamento</h4>
         <div class="opts two">
@@ -437,7 +474,25 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
           <label class="opt"><input type="radio" name="c-pay" value="VR benefícios"><span><b>VR benefícios</b></span></label>
         </div>
       </div>
-      <label class="field" id="f-troco" hidden><span>Troco para quanto?</span><input id="c-troco" inputmode="decimal" placeholder="Ex.: 100"></label>
+      <div class="pixbox" id="pixbox">
+        <h4>Pague com Pix</h4>
+        <b class="pixkey">Chave Pix (celular): (11) 98329-1978</b>
+        <small>Pizzaria Preferida LTDA · Banco do Brasil</small>
+        <button class="btn sec2" type="button" id="pix-copy">Copiar chave Pix</button>
+        <p class="mini">Você pode pagar agora e enviar o comprovante pelo WhatsApp junto com o pedido. Não é obrigatório pagar antes de enviar.</p>
+      </div>
+      <div class="grp" id="f-troco" hidden>
+        <h4>Precisa de troco?</h4>
+        <div class="tchips" id="tchips">
+          <button class="tch" type="button" data-troco="Sem troco">Sem troco</button>
+          <button class="tch" type="button" data-troco="10">Troco para R$ 10</button>
+          <button class="tch" type="button" data-troco="20">Troco para R$ 20</button>
+          <button class="tch" type="button" data-troco="50">Troco para R$ 50</button>
+          <button class="tch" type="button" data-troco="100">Troco para R$ 100</button>
+          <button class="tch" type="button" data-troco="200">Troco para R$ 200</button>
+        </div>
+        <label class="field"><span>Ou outro valor: troco para quanto?</span><input id="c-troco" inputmode="decimal" placeholder="Ex.: 150"></label>
+      </div>
       <label class="field"><span>Observação do pedido</span><textarea id="c-obs" rows="2" placeholder="Ex.: sabor do refrigerante, trocar talheres"></textarea></label>
     </div>
   </div>
@@ -450,7 +505,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
 <!-- Sorteio -->
 <section class="sheet" id="sh-roll" role="dialog" aria-modal="true" aria-labelledby="rl-title" aria-hidden="true">
   <div class="sh-head">
-    <div style="flex:1;min-width:0"><h2 id="rl-title">Sorteio da fome</h2><p>Sem ideia do que pedir? A gente escolhe uma pizza pra você.</p></div>
+    <div style="flex:1;min-width:0"><h2 id="rl-title">Sorteio da fome</h2><p>Sem ideia do que pedir? A gente escolhe uma pizza para você.</p></div>
     <button class="sh-x" type="button" data-close aria-label="Fechar">&times;</button>
   </div>
   <div class="sh-body">
@@ -479,6 +534,13 @@ var PH={"beirute": "data:image/webp;base64,UklGRjbTAABXRUJQVlA4ICrTAABQGgadASrQA
 <script>
 /* EDITE AQUI os tempos (minutos) */
 var CONF_MIN=10, ENT_MIN=40, ENT_MAX=50;
+/* GOOGLE MAPS: cole aqui a chave (veja o guia). Sem chave, a taxa fica "a confirmar". */
+var GMAPS_KEY='';
+var PIZZA_ADDR='Rua Piraquara, 385, Jardim Nordeste, São Paulo - SP, 03688-000, Brasil';
+/* taxa de entrega por distância: [até quantos km, valor]; acima de MAX_KM não entrega */
+var FAIXAS=[[1.5,4],[2.5,5],[3.5,6],[4,7],[4.5,8],[6,10]], MAX_KM=6;
+var PIX_KEY='11983291978', PIX_SHOW='(11) 98329-1978';
+var fee={state:'idle',val:0,km:0,addr:''}, valMsg='Preencha seu nome e o endereço (rua, número e bairro)';
 (function(){
 'use strict';
 var WA='5511983291978';
@@ -504,7 +566,7 @@ var PZ=[
 ['11','Brasileira',47,29,'Atum, palmito, ovos, mussarela e bacon'],
 ['12','Brócolis',46,29,'Brócolis refogado, bacon e mussarela'],
 ['13','Brócolis Especial',46,29,'Brócolis, bacon, palmito, catupiry e alho frito'],
-['14','Beringela',45,28,'Beringela refogada, bacon com cobertura de mussarela'],
+['14','Berinjela',45,28,'Berinjela refogada, bacon com cobertura de mussarela'],
 ['15','Cubana',46,29,'Ovos, bacon, tomate, cebola e mussarela'],
 ['16','Caipira',46,28,'Frango desfiado, cebola, milho verde e mussarela'],
 ['17','Calabresa',43,27,'Calabresa fatiada coberta com cebola'],
@@ -522,7 +584,7 @@ var PZ=[
 ['29','Escarola Especial',45,29,'Escarola refogada, bacon, palmito e mussarela'],
 ['30','Frango',46,29,'Frango desfiado, cebola e mussarela'],
 ['31','Francesa',45,26,'Presunto, mussarela, ovos e catupiry'],
-['32','Frango c/ Catupiry',46,28,'Frango desfiado coberto com catupiry'],
+['32','Frango com Catupiry',46,28,'Frango desfiado coberto com catupiry'],
 ['33','Grega',46,29,'Palmito, ervilha, cebola, bacon e mussarela'],
 ['34','La Grazia',47,29,'Frango, mussarela e bacon'],
 ['35','Lombo',46,29,'Lombo fatiado, cebola, mussarela e ovos'],
@@ -555,39 +617,48 @@ var PZ=[
 ['62','Tradicional',48,31,'Presunto, ovo, alho frito, bacon e cobertura de mussarela']
 ];
 var PD=[
-['63','Banana',48,28],['64','Chocolate',52,29],['65','Chocolate Branco',52,29],['66','Chocolate c/ Banana',53,31],
+['63','Banana',48,28],['64','Chocolate',52,29],['65','Chocolate Branco',52,29],['66','Chocolate com Banana',53,31],
 ['67','Morango',54,33],['68','M&M’s',53,33],['69','Prestígio',52,31],['70','Romeu e Julieta',48,29]
 ];
 var ES=[
-['01','Carne',4],['02','Queijo',4.5],['03','Atum',4.5],['04','Escarola c/ mussarela',4.5],['05','Catupiry',4],['06','Calabresa',4],
-['07','Camarão c/ catupiry',8.5],['08','Bacon c/ mussarela',4.5],['09','Berinjela c/ mussarela',4.5],['10','Palmito',4.5,'Com mussarela ou catupiry'],
-['11','Frango c/ catupiry',4.5],['12','Milho c/ catupiry',4.5],['13','Presunto c/ mussarela',4.5],['14','Lombo c/ catupiry',4.5],
-['15','Champignon c/ queijo',4.5],['16','Atum c/ queijo',6.5],['17','Carne c/ queijo',4.5],['18','Brócolis c/ queijo',4.5],
+['01','Carne',4],['02','Queijo',4.5],['03','Atum',4.5],['04','Escarola com mussarela',4.5],['05','Catupiry',4],['06','Calabresa',4],
+['07','Camarão com catupiry',8.5],['08','Bacon com mussarela',4.5],['09','Berinjela com mussarela',4.5],['10','Palmito',4.5,'Com mussarela ou catupiry'],
+['11','Frango com catupiry',4.5],['12','Milho com catupiry',4.5],['13','Presunto com mussarela',4.5],['14','Lombo com catupiry',4.5],
+['15','Champignon com queijo',4.5],['16','Atum com queijo',6.5],['17','Carne com queijo',4.5],['18','Brócolis com queijo',4.5],
 ['19','2 Queijos',4.5,'Mussarela e catupiry'],['20','Carne Seca',8.5,'Carne seca, cebola e queijo'],['21','Portuguesa',6.5],['22','4 Queijos',8.5],['23','Baiana',5.5]
 ];
 var ED=[
-['25','Chocolate',10],['26','Chocolate Branco',10],['27','Banana',9],['28','Banana c/ Chocolate',11],['29','Romeu e Julieta',9],
+['25','Chocolate',10],['26','Chocolate Branco',10],['27','Banana',9],['28','Banana com Chocolate',11],['29','Romeu e Julieta',9],
 ['30','Doce de Leite',9],['31','Prestígio',10],['32','M&M’s',11],['33','Morango',11]
 ];
 var KT=[
 ['01','20 esfihas',60,'10 carne · 05 queijo · 05 calabresa'],
-['02','12 esfihas',40,'03 carne · 03 queijo · 03 calabresa · 03 frango c/ catupiry'],
+['02','12 esfihas',40,'03 carne · 03 queijo · 03 calabresa · 03 frango com catupiry'],
 ['03','20 esfihas',65,'10 carne · 10 queijo'],
 ['04','30 esfihas',92,'10 carne · 10 queijo · 10 calabresa'],
 ['05','15 esfihas',47,'05 carne · 05 queijo · 05 calabresa'],
 ['06','20 esfihas',59.99,'20 carne']
 ];
 var LA=[
-['01','Americano',16],['02','Bauru',16],['03','Churrasco c/ Queijo',17],['04','X-Bacon',16],['05','X-Salada',16],['06','X-Burguer',15],
-['07','X-Tudo',19],['08','X-Calabresa',16],['09','E-Egg',16],['10','X-Lombo',16],['11','Misto Quente',15]
+['01','Americano',16,'Alface, mussarela, ovo, pão de hambúrguer, presunto e tomate'],
+['02','Bauru',16,'Mussarela, pão de hambúrguer, presunto e tomate'],
+['03','Churrasco com Queijo',17,'Alface, bife de contra-filé, catupiry, mussarela, pão de hambúrguer e tomate'],
+['04','X-Bacon',16,'Alface, bacon, catupiry, hambúrguer, mussarela, pão de hambúrguer e tomate'],
+['05','X-Salada',16,'Alface, catupiry, hambúrguer, mussarela, pão de hambúrguer e tomate'],
+['06','X-Burguer',15,'Hambúrguer, pão de hambúrguer e queijo'],
+['07','X-Tudo',19,'Alface, bacon, calabresa, hambúrguer, mussarela, ovo, pão de hambúrguer, presunto e tomate'],
+['08','X-Calabresa',16,'Alface, calabresa fatiada, mussarela, pão de hambúrguer, requeijão e tomate'],
+['09','X-Egg',16,'Alface, hambúrguer, mussarela, ovo, pão de hambúrguer e tomate'],
+['10','X-Lombo',16,'Alface, catupiry, lombo, mussarela, pão de hambúrguer e tomate'],
+['11','Misto Quente',15,'Pão, presunto e queijo']
 ];
 var CB=[
 ['1',31,'1 lanche · 1 batata pequena · 1 refri lata'],
 ['2',45,'1 X-Bacon · 1 X-Salada · 1 batata pequena · 1 refri 600 ml'],
-['3',57,'2 X-Tudo · 1 batata cheddar c/ catupiry · 1 refri 1 L'],
+['3',57,'2 X-Tudo · 1 batata cheddar com catupiry · 1 refri 1 L'],
 ['4',76,'1 X-Churrasco · 1 X-Tudo · 1 X-Salada · 1 batata média · 1 refri 1,5 L'],
-['5',88,'1 X-Bacon · 1 X-Burguer · 1 X-Churrasco · 1 X-Salada · 1 batata média c/ queijo ralado · 1 refri 2 L'],
-['6',110,'1 X-Tudo · 1 X-Burguer · 1 X-Egg · 1 X-Americano · mini porção de calabresa acebolada · batata média c/ cheddar e bacon · 1 refri 2 L']
+['5',88,'1 X-Bacon · 1 X-Burguer · 1 X-Churrasco · 1 X-Salada · 1 batata média com queijo ralado · 1 refri 2 L'],
+['6',110,'1 X-Tudo · 1 X-Burguer · 1 X-Egg · 1 X-Americano · mini porção de calabresa acebolada · batata média com cheddar e bacon · 1 refri 2 L']
 ];
 var BT=[
 ['Batata pequena simples',17,''],['Batata média simples',25,''],['Batata completa',40,'Bacon, catupiry e cheddar']
@@ -601,13 +672,13 @@ var BE=[
 ['06','Calabresa',38,'Calabresa, cheddar, presunto, maionese, mussarela, alface, ovo e tomate']
 ];
 var FG=[
-['01','Carne c/ Queijo',20],['02','Calabresa c/ Queijo',20],['03','Atum c/ Queijo',20],['04','Catupiry c/ Queijo',20],
-['05','Escarola c/ Queijo',20],['06','Bacon c/ Queijo',20],['07','Frango c/ Queijo',20],['08','Brócolis c/ Queijo',20],
-['09','Peito de Peru c/ Queijo',20],['10','Presunto c/ Queijo',20],['11','Cheddar c/ Batata Palha',20],['12','Portuguesa',23],['13','4 Queijos',24]
+['01','Carne com Queijo',20],['02','Calabresa com Queijo',20],['03','Atum com Queijo',20],['04','Catupiry com Queijo',20],
+['05','Escarola com Queijo',20],['06','Bacon com Queijo',20],['07','Frango com Queijo',20],['08','Brócolis com Queijo',20],
+['09','Peito de Peru com Queijo',20],['10','Presunto com Queijo',20],['11','Cheddar com Batata Palha',20],['12','Portuguesa',23],['13','4 Queijos',24]
 ];
 var PS=[
 ['Carne',7],['Queijo',7],['Frango',7],['Calabresa',7],
-['Pizza',10],['Bauru',10],['2 Queijos',10],['Carne c/ Queijo',10],['Frango c/ Catupiry',10],['Calabresa c/ Queijo',10]
+['Pizza',10],['Bauru',10],['2 Queijos',10],['Carne com Queijo',10],['Frango com Catupiry',10],['Calabresa com Queijo',10]
 ];
 
 var ITEMS={};
@@ -619,28 +690,31 @@ function mkP(cat,row,doce){
   return reg(cat,{id:'pz'+row[0],kind:'pizza',code:row[0],name:row[1],g:row[2],b:row[3],desc:row[4]||'Pizza doce',doce:!!doce,full:'Pizza '+row[0]+' - '+row[1]});
 }
 var BB=[
-['Caçulinha 200 ml','Garrafinha de 200 ml'],['Refrigerante lata 350 ml',''],['Refrigerantezinho 350 ml',''],['Refrigerante 500 ml',''],
-['Refrigerante 600 ml',''],['Refrigerante 1 litro',''],['Refrigerante 1,5 litro',''],['Refrigerante 2 litros',''],['Refrigerante 2,5 litros',''],
-['Suco de garrafinha',''],['Suco de lata',''],['Guaraviton',''],['Energético de lata',''],['Água 500 ml',''],['Água 510 ml',''],['Água 1,5 litro','']
+['Refrigerante 200 ml',''],['Refrigerante 300 ml',''],['Refrigerante lata 350 ml',''],
+['Suco de garrafinha',''],['Guaraviton',''],['Suco de lata',''],['Energético de lata',''],['Água 510 ml',''],
+['Refrigerante 500 ml',''],['Refrigerante 600 ml',''],['Refrigerante 1 litro',''],['Refrigerante 1,5 litro',''],
+['Água 1,5 litro',''],['Refrigerante 2 litros',''],['Refrigerante 2,5 litros','']
 ];
 function mkB(r){var it=reg('bebidas',{id:'bb'+norm(r[0]).replace(/\W+/g,''),kind:'simple',code:null,name:r[0],price:0,ask:true,desc:r[1]||'',full:r[0]});it.hay+=' bebida';return it}
 var CATS=[
- {id:'pizzas',label:'Pizzas',photo:'pizza1',sub:'Grande ou Broto · 62 sabores',items:PZ.map(function(r){return mkP('pizzas',r,false)})},
+ {id:'pizzas',label:'Pizzas',photo:'pizza1',sub:'Grande ou Broto · 62 sabores',note:'Todas as pizzas acompanham orégano e azeitona.',items:PZ.map(function(r){return mkP('pizzas',r,false)})},
  {id:'doces',label:'Pizzas doces',photo:'pizzadoce',sub:'Grande ou Broto · 8 sabores',items:PD.map(function(r){return mkP('doces',r,true)})},
  {id:'esfihas',label:'Esfihas',photo:'esfihacarne',sub:'A partir de R$ 4,00 cada',items:ES.map(function(r){return mkS('esfihas','Esfiha',r[0],r[1],r[2],r[3])})},
  {id:'esfihasdoces',label:'Esfihas doces',photo:'doces',pos:'50% 40%',sub:'R$ 9,00 a R$ 11,00 cada',items:ED.map(function(r){return mkS('esfihasdoces','Esfiha doce',r[0],r[1],r[2],'')})},
  {id:'kits',label:'Kits de esfihas',photo:'esfihas',pos:'50% 70%',sub:'Promoção de esfihas',items:KT.map(function(r){return mkS('kits','Kit',r[0],r[1],r[2],r[3])})},
- {id:'lanches',label:'Lanches',photo:'combos',pos:'30% 10%',sub:'De R$ 15,00 a R$ 19,00',items:LA.map(function(r){return mkS('lanches','Lanche',r[0],r[1],r[2],'')})},
+ {id:'lanches',label:'Lanches',photo:'combos',pos:'30% 10%',sub:'De R$ 15,00 a R$ 19,00',items:LA.map(function(r){return mkS('lanches','Lanche',r[0],r[1],r[2],r[3])})},
  {id:'combos',label:'Combos',photo:'combos',pos:'50% 50%',sub:'Lanche, batata e refri',items:CB.map(function(r){return mkS('combos','Combo',r[0],'Combo '+r[0],r[1],r[2])})},
  {id:'batatas',label:'Batatas',photo:'combos',pos:'60% 70%',sub:'Pequena, média e completa',items:BT.map(function(r){return mkS('batatas','',null,r[0],r[1],r[2])})},
  {id:'beirutes',label:'Beirutes',photo:'beirute',pos:'50% 60%',sub:'R$ 35,00 e R$ 38,00',items:BE.map(function(r){return mkS('beirutes','Beirute',r[0],r[1],r[2],r[3])})},
  {id:'fogazzas',label:'Fogazzas',photo:'fogazza',sub:'R$ 20,00 cada (Portuguesa R$ 23,00 e 4 Queijos R$ 24,00)',items:FG.map(function(r){return mkS('fogazzas','Fogazza',r[0],r[1],r[2],'')})},
  {id:'pasteis',label:'Pastéis',photo:'pastel',sub:'R$ 7,00 e R$ 10,00 cada',items:PS.map(function(r){return mkS('pasteis','Pastel',null,r[0],r[1],'')})},
- {id:'bebidas',label:'Bebidas',photo:null,sub:'Confira a disponibilidade',items:BB.map(mkB)}
+ {id:'bebidas',label:'Bebidas',photo:null,sub:'Valor confirmado pelo WhatsApp',items:BB.map(mkB)}
 ];
 var ALLPZ=CATS[0].items.concat(CATS[1].items);
 var BORDAS=[['none','Sem borda recheada',0],['Catupiry','Borda de catupiry',10],['Cheddar','Borda de cheddar',10],['Chocolate','Borda de chocolate',15],['Doce de leite','Borda de doce de leite',15]];
 var COBERTURA=10, TRES=0;
+var bordaSel='none';
+function bordaInfo(k){return BORDAS.filter(function(b){return b[0]===k})[0]||BORDAS[0]}
 
 /* ---------- estado ---------- */
 var cart=[], gift='Tiss';
@@ -677,18 +751,18 @@ function img(name,pos){return '<img src="'+(PH[name]||'')+'" alt="" loading="laz
 function cardHTML(it){
   var pz=it.kind==='pizza';
   var prices=pz?'':(it.ask?'<span class="tag ask">Conferir disponibilidade</span>':'<span class="tag">'+fmt(it.price)+'</span>');
-  var act=pz?'<button class="btn-add" type="button" data-padd="'+it.id+'|g"><small>Grande</small>'+fmt(it.g)+'</button><button class="btn-add" type="button" data-padd="'+it.id+'|b"><small>Broto</small>'+fmt(it.b)+'</button>':'<span class="act" data-act="'+it.id+'"></span>';
+  var act=pz?'<button class="btn-add" type="button" data-padd="'+it.id+'|g"><small>Grande</small><span class="pv">'+fmt(it.g)+'</span></button><button class="btn-add" type="button" data-padd="'+it.id+'|b"><small>Broto</small><span class="pv">'+fmt(it.b)+'</span></button>':'<span class="act" data-act="'+it.id+'"></span>';
   var code=it.code?'<div class="code">'+esc(it.code)+'</div>':'';
   return '<article class="item" data-id="'+it.id+'">'+
     '<div class="top">'+code+'<div class="info"><h3>'+esc(it.name)+'</h3>'+(it.desc?'<p>'+esc(it.desc)+'</p>':'')+'</div>'+
     '<button class="copy" type="button" data-copy="'+it.id+'" aria-label="Copiar '+esc(it.full)+'">'+ICO.copy+'</button></div>'+
-    '<div class="row'+(pz?' pzrow':'')+'">'+(pz?'':'<div class="prices">'+prices+'</div>')+act+'</div>'+(pz?'<button class="mixbtn" type="button" data-pizza="'+it.id+'">Meio a meio, borda ou 3 sabores</button>':'')+'</article>';
+    '<div class="row'+(pz?' pzrow':'')+'">'+(pz?'':'<div class="prices">'+prices+'</div>')+act+'</div>'+(pz?'<button class="mixbtn" type="button" data-pizza="'+it.id+'">Meio a meio ou 3/3</button>':'')+'</article>';
 }
 
 CATS.forEach(function(c,ci){
   var sec=document.createElement('section');
   sec.className='sec';sec.id='s-'+c.id;sec.dataset.cat=c.id;
-  var banner='<div class="sec-h"><h2>'+esc(c.label)+'</h2><p>'+esc(c.sub)+'</p></div>';
+  var banner='<div class="sec-h"><h2>'+esc(c.label)+'</h2><p>'+esc(c.sub)+'</p>'+(c.note?'<p class="sec-note">'+esc(c.note)+'</p>':'')+'</div>';
   var extra='';
   if(c.id==='pizzas'){
     extra='<div class="sec-extra"><div class="promo"><b>Leve 2 pizzas ou mais e ganhe um refri de 2 litros</b><span>Tiss ou Dolly, grátis. Não vale para mesas.</span></div></div>';
@@ -720,6 +794,18 @@ CATS.forEach(function(c,ci){
 
 /* filtros rápidos */
 var QS=['Calabresa','Frango','Bacon','Atum','Palmito','Brócolis','Camarão','Catupiry','Chocolate','Carne','Refrigerante','Suco'];
+(function(){
+  var box=$('#bchips');
+  box.innerHTML=BORDAS.map(function(b,i){return '<button type="button" class="bch'+(i===0?' on':'')+'" data-borda="'+b[0]+'" aria-pressed="'+(i===0?'true':'false')+'"><b>'+(b[0]==='none'?'Sem borda':b[1].replace('Borda de ',''))+'</b>'+(b[2]?'<small>+ '+fmt(b[2])+'</small>':'')+'</button>'}).join('');
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.bch');if(!t)return;
+    bordaSel=t.dataset.borda;
+    $$('.bch',box).forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    var bo=bordaInfo(bordaSel);
+    $('#bnote').textContent=bordaSel==='none'?'':'Borda escolhida: '+bo[1]+' (+'+fmt(bo[2])+'). Vale para as pizzas que você adicionar agora.';
+    $$('[data-padd]').forEach(function(btn){var p=btn.dataset.padd.split('|'),it=ITEMS[p[0]];if(it)btn.querySelector('.pv').textContent=fmt(it[p[1]]+bo[2])});
+  });
+})();
 $('#qrow').innerHTML=QS.map(function(q){return '<button class="qb" type="button" data-q="'+q+'">'+q+'</button>'}).join('');
 
 /* faixa de promoções */
@@ -807,12 +893,14 @@ function addLine(line){
 }
 function addPizzaQuick(id,size){
   var it=ITEMS[id];if(!it)return;
-  addLine({key:['pz',size,id,'none',0,''].join('|'),kind:'pizza',title:'Pizza '+(size==='g'?'Grande':'Broto')+' · '+it.code+' '+it.name,detail:[],unit:it[size],qty:1,note:''});
+  var bo=bordaInfo(bordaSel), det=[];
+  if(bordaSel!=='none')det.push('Borda: '+bordaSel+' (+'+fmt(bo[2])+')');
+  addLine({key:['pz',size,id,bordaSel,0,''].join('|'),doce:!!it.doce,kind:'pizza',title:'Pizza '+(size==='g'?'Grande':'Broto')+' · '+it.code+' '+it.name,detail:det,unit:it[size]+bo[2],qty:1,note:''});
   toast('Pizza adicionada ao carrinho');
 }
 function addSimple(id){
   var it=ITEMS[id];
-  addLine({key:'it:'+id,kind:'simple',title:it.full,detail:[],unit:it.price,qty:1,note:'',ask:!!it.ask});
+  addLine({key:'it:'+id,doce:it.cat==='esfihasdoces',kind:'simple',title:it.full,detail:[],unit:it.price,qty:1,note:'',ask:!!it.ask});
 }
 function changeKey(key,delta){
   var i=cart.map(function(l){return l.key}).indexOf(key);
@@ -837,7 +925,7 @@ function refresh(bump){
   renderCart();
 }
 
-function NOTES(kind){return kind==='pizza'?['Massa grossa','Massa fina','Sem cebola','Bem assada','Sem azeitona','Cortar em 12','Adicionar ingrediente (+R$ 10,00)']:['Sem cebola','Sem tomate','Sem maionese','Bem passado','Bem gelado']}
+function NOTES(kind,doce){if(doce)return ['Sem leite condensado'];return kind==='pizza'?['Massa grossa','Massa fina','Sem cebola','Bem assada','Sem azeitona','Cortar em 12','Adicionar ingrediente (+R$ 10,00)']:['Sem cebola','Sem tomate','Sem maionese','Bem passado','Bem gelado']}
 function addNote(cur,t){
   cur=(cur||'').trim();
   var parts=cur?cur.split(/\s*,\s*/):[];
@@ -856,8 +944,8 @@ function renderCart(){
     lines.innerHTML=cart.map(function(l,i){
       return '<li class="line"><div class="l-main"><b>'+esc(l.title)+'</b>'+
         l.detail.map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+
-        '<span class="olab">Observação</span><input class="lnote" type="text" data-lnote="'+i+'" value="'+esc(l.note||'')+'" maxlength="200" placeholder="Ex.: '+(l.kind==='pizza'?'sem cebola':'bem passado')+'" aria-label="Observação para '+esc(l.title)+'">'+
-        '<div class="nchips">'+NOTES(l.kind).map(function(t){return '<button class="nchip" type="button" data-lchip="'+i+'|'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></div>'+
+        '<span class="olab">Observação</span><input class="lnote" type="text" data-lnote="'+i+'" value="'+esc(l.note||'')+'" maxlength="200" placeholder="Ex.: '+((l.doce||/^it:esfihasdoces/.test(l.key))?'sem leite condensado':(l.kind==='pizza'?'sem cebola':'bem passado'))+'" aria-label="Observação para '+esc(l.title)+'">'+
+        '<div class="nchips">'+NOTES(l.kind,l.doce||/^it:esfihasdoces/.test(l.key)).map(function(t){return '<button class="nchip" type="button" data-lchip="'+i+'|'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></div>'+
         '<div class="l-side"><span class="step sm"><button type="button" data-ldec="'+i+'" aria-label="Menos">&minus;</button><b>'+l.qty+'</b><button type="button" data-linc="'+i+'" aria-label="Mais">+</button></span>'+
         '<strong>'+(l.ask?'a confirmar':fmt(l.unit*l.qty))+'</strong><button class="rm" type="button" data-lrm="'+i+'">Remover</button></div></li>';
     }).join('');
@@ -872,12 +960,16 @@ function renderCart(){
     var anyAsk=cart.some(function(l){return l.ask});
     $('#ct-sum').innerHTML='<div><span>Subtotal</span><span>'+fmt(sub())+'</span></div>'+
       (anyAsk?'<div><small>Bebidas</small><small>valor a confirmar</small></div>':'')+
-      '<div><small>Taxa de entrega</small><small>a partir de R$ 4,00</small></div>'+
-      '<div class="t"><span>'+(anyAsk?'Total sem bebidas':'Total dos itens')+'</span><span>'+fmt(sub())+'</span></div>';
+      (readForm().mode==='entrega'&&(fee.state==='ok'||fee.state==='loading'||fee.state==='far')?'<div><small>Taxa de entrega</small><small>'+feeTxt()+'</small></div>':'')+
+      '<div class="t"><span>'+(fee.state==='ok'&&readForm().mode==='entrega'?(anyAsk?'Total com entrega, sem bebidas':'Total com entrega'):(anyAsk?'Total sem bebidas':'Total dos itens'))+'</span><span>'+fmt(readForm().mode==='entrega'?totalNow():sub())+'</span></div>';
   }
   var ent=readForm().mode==='entrega';
   $('#ct-adnote').hidden=!(cart.some(function(l){return l.kind==='pizza'}));$('#f-end').hidden=!ent;$('#f-ref').hidden=!ent;
   $('#f-troco').hidden=readForm().pay!=='Dinheiro';
+  $('#pixbox').hidden=readForm().pay!=='PIX';
+  var tv=($('#c-troco').value||'').trim();
+  $$('#tchips .tch').forEach(function(b){b.classList.toggle('on',b.dataset.troco===tv)});
+  renderFee();
   refreshWa();
 }
 
@@ -887,19 +979,86 @@ function nowMin(){
   catch(e){var d=new Date();return d.getHours()*60+d.getMinutes()}
 }
 function hhmm(m){m=((m%1440)+1440)%1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
-function timesInfo(){var n=nowMin();return {order:hhmm(n),conf:hhmm(n+CONF_MIN),e1:hhmm(n+ENT_MIN),e2:hhmm(n+ENT_MAX)}}
+function timesInfo(){var n=nowMin();return {order:hhmm(n),conf:hhmm(n+CONF_MIN),e1:hhmm(n+CONF_MIN+ENT_MIN),e2:hhmm(n+CONF_MIN+ENT_MAX)}}
 function renderTimes(){
   var el=$('#ct-times');if(!el)return;
   var T=timesInfo(), ent=readForm().mode==='entrega';
   el.innerHTML='<h4>Horários do seu pedido</h4>'+
     '<div><span>Horário do pedido</span><b>'+T.order+'</b></div>'+
     '<div><span>Confirmação estimada</span><b>até '+T.conf+'</b></div>'+
-    (ent?'<div><span>Entrega</span><b>'+ENT_MIN+' a '+ENT_MAX+' min ('+T.e1+' a '+T.e2+')</b></div>':'<div><span>Retirada</span><b>avisamos quando estiver pronto</b></div>')+
+    (ent?'<div><span>Previsão de entrega</span><b>'+T.e1+' a '+T.e2+'</b></div>':'<div><span>Retirada</span><b>avisamos quando estiver pronto</b></div>')+
     (isOpen?'<p>Confirmamos seu pedido pelo WhatsApp.</p>':'<p class="warn">Estamos fechados agora. Seu pedido será confirmado quando abrirmos.</p>');
 }
+function feeFor(km){for(var i=0;i<FAIXAS.length;i++){if(km<=FAIXAS[i][0])return FAIXAS[i][1]}return null}
+function fmtKm(k){return k.toFixed(1).replace('.',',')+' km'}
+var mapsP=null;
+function loadMaps(){
+  if(mapsP)return mapsP;
+  mapsP=new Promise(function(ok,no){
+    if(!GMAPS_KEY){no(new Error('sem chave'));return}
+    var s=document.createElement('script');
+    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GMAPS_KEY)+'&loading=async&v=weekly&language=pt-BR&region=BR';
+    s.async=true;s.onload=function(){ok()};s.onerror=function(){mapsP=null;no(new Error('falha'))};
+    document.head.appendChild(s);
+  });
+  return mapsP;
+}
+function distKm(addr){
+  return loadMaps().then(function(){return google.maps.importLibrary('routes')}).then(function(lib){
+    return lib.Route.computeRoutes({origin:PIZZA_ADDR,destination:addr,travelMode:'DRIVING',fields:['distanceMeters']});
+  }).then(function(res){
+    if(!res||!res.routes||!res.routes.length||typeof res.routes[0].distanceMeters!=='number')throw new Error('sem rota');
+    return res.routes[0].distanceMeters/1000;
+  });
+}
+var feeT=null, feeTok=0;
+function scheduleFee(){
+  var f=readForm();clearTimeout(feeT);feeTok++;
+  if(f.mode!=='entrega'||!f.addrOk){fee={state:'idle',val:0,km:0,addr:''};renderCart();return}
+  if(fee.addr===f.dest&&fee.state!=='idle'){renderCart();return}
+  fee={state:'idle',val:0,km:0,addr:''};renderCart();
+  var tok=feeTok;
+  feeT=setTimeout(function(){
+    if(tok!==feeTok)return;
+    fee={state:'loading',val:0,km:0,addr:f.dest};renderCart();
+    distKm(f.dest).then(function(km){
+      if(tok!==feeTok)return;
+      var v=km>MAX_KM?null:feeFor(km);
+      fee=v===null?{state:'far',val:0,km:km,addr:f.dest}:{state:'ok',val:v,km:km,addr:f.dest};
+      renderCart();
+    }).catch(function(err){
+      if(window.console)console.warn('Taxa de entrega:',err);
+      if(tok!==feeTok)return;
+      fee={state:'err',val:0,km:0,addr:f.dest};renderCart();
+    });
+  },900);
+}
+function feeTxt(){
+  if(fee.state==='ok')return fmt(fee.val);
+  if(fee.state==='loading')return 'calculando…';
+  if(fee.state==='far')return 'fora da área';
+  return 'a confirmar';
+}
+function totalNow(){return sub()+(fee.state==='ok'?fee.val:0)}
+function renderFee(){
+  var el=$('#fee-status');if(!el)return;
+  var ent=readForm().mode==='entrega';
+  el.hidden=!ent||fee.state==='idle'||fee.state==='err';el.className='mini feest '+fee.state;
+  var t='';
+  if(fee.state==='loading')t='Calculando a taxa de entrega…';
+  else if(fee.state==='ok')t='Distância aproximada: '+fmtKm(fee.km)+'. Taxa de entrega: '+fmt(fee.val)+'.';
+  else if(fee.state==='far')t='Não entregamos nesse endereço (mais de '+MAX_KM+' km, '+fmtKm(fee.km)+'). Escolha "Retirar aqui" ou confira o endereço.';
+  else if(fee.state==='err')t=GMAPS_KEY?'Não conseguimos calcular a taxa agora. Confira rua, número e bairro. Ela será confirmada no WhatsApp.':'O cálculo automático da taxa ainda não está ativado. A taxa será confirmada no WhatsApp.';
+  el.textContent=t;
+}
+function V(id){var e=$('#'+id);return e?(e.value||'').trim():''}
 function readForm(){
   var r=function(n){var e=$('input[name="'+n+'"]:checked');return e?e.value:''};
-  return {name:$('#c-name').value.trim(),mode:r('c-mode')||'entrega',end:$('#c-end').value.trim(),pay:r('c-pay')||'PIX',troco:$('#c-troco').value.trim(),obs:$('#c-obs').value.trim(),ref:$('#c-ref').value.trim()};
+  return {name:$('#c-name').value.trim(),mode:r('c-mode')||'entrega',rua:V('c-rua'),num:V('c-num'),bairro:V('c-bairro'),comp:V('c-comp'),
+    addrOk:!!(V('c-rua')&&V('c-num')&&V('c-bairro')),
+    dest:V('c-rua')+', '+V('c-num')+', '+V('c-bairro')+', São Paulo - SP, Brasil',
+    end:(V('c-rua')||V('c-num')||V('c-bairro'))?(V('c-rua')+(V('c-num')?', '+V('c-num'):'')+(V('c-comp')?' ('+V('c-comp')+')':'')+(V('c-bairro')?' - '+V('c-bairro'):'')):'',
+    pay:r('c-pay')||'PIX',troco:$('#c-troco').value.trim(),obs:$('#c-obs').value.trim(),ref:$('#c-ref').value.trim()};
 }
 function buildMsg(){
   var f=readForm(), L=[];
@@ -907,7 +1066,7 @@ function buildMsg(){
   L.push('*Pedido - Pizzaria Preferida*','');
   L.push('*Horário do pedido:* '+T.order);
   L.push('*Horário estimado para confirmação:* '+T.conf);
-  if(f.mode==='entrega')L.push('*Horário para entrega:* estimativa de '+ENT_MIN+' a '+ENT_MAX+' minutos (previsão '+T.e1+' a '+T.e2+')');
+  if(f.mode==='entrega')L.push('*Horário para entrega:* estimativa de '+ENT_MIN+' a '+ENT_MAX+' minutos após a confirmação (previsão '+T.e1+' a '+T.e2+')');
   L.push('');
   cart.forEach(function(l){
     L.push('*'+l.qty+'x '+l.title+'*');
@@ -917,13 +1076,17 @@ function buildMsg(){
   });
   if(pizzaCount()>=2){L.push('','*Brinde:* 1 refrigerante '+gift+' 2 L (promoção 2 ou mais pizzas)')}
   L.push('','*Subtotal:* '+fmt(sub())+(cart.some(function(l){return l.ask})?' (sem as bebidas, a confirmar)':''));
-  if(f.mode==='entrega')L.push('*Entrega:* taxa a confirmar (a partir de R$ 4,00)');
+  if(f.mode==='entrega'){
+    if(fee.state==='ok'){L.push('*Taxa de entrega:* '+fmt(fee.val)+' (distância aproximada '+fmtKm(fee.km)+')');L.push('*Total com entrega:* '+fmt(totalNow())+(cart.some(function(l){return l.ask})?' (sem as bebidas, a confirmar)':''))}
+  }
   else L.push('*Retirada no local*');
   L.push('');
   if(f.name)L.push('*Nome:* '+f.name);
   if(f.mode==='entrega'&&f.end)L.push('*Endereço:* '+f.end);
   if(f.mode==='entrega'&&f.ref)L.push('*Observação do endereço:* '+f.ref);
-  L.push('*Pagamento:* '+f.pay+(f.pay==='Dinheiro'&&f.troco?' (troco para R$ '+f.troco+')':''));
+  var tro='';
+  if(f.pay==='Dinheiro'&&f.troco)tro=f.troco==='Sem troco'?' (não precisa de troco)':' (troco para R$ '+f.troco+')';
+  L.push('*Pagamento:* '+(f.pay==='PIX'?'Pix':f.pay)+tro);
   if(f.obs)L.push('*Observação do pedido:* '+f.obs);
   return L.join('\n');
 }
@@ -937,13 +1100,21 @@ function validate(){
   var f=readForm(), ok=true;
   $('#f-name').classList.toggle('bad',!f.name);
   if(!f.name)ok=false;
-  var needEnd=f.mode==='entrega'&&!f.end;
-  $('#f-end').classList.toggle('bad',needEnd);
-  if(needEnd)ok=false;
+  ['rua','num','bairro'].forEach(function(k){
+    var miss=f.mode==='entrega'&&!f[k];
+    $('#f-'+k).classList.toggle('bad',miss);
+    if(miss)ok=false;
+  });
+  valMsg='Preencha seu nome e o endereço (rua, número e bairro)';
+  var needTr=f.pay==='Dinheiro'&&!f.troco;
+  $('#f-troco').classList.toggle('bad',needTr);
+  if(needTr){ok=false;valMsg='Informe se precisa de troco'}
+  if(ok&&f.mode==='entrega'&&fee.state==='far'){ok=false;valMsg='Endereço fora da área de entrega. Escolha Retirar aqui.'}
+  if(ok&&f.mode==='entrega'&&fee.state==='loading'){ok=false;valMsg='Calculando a taxa de entrega. Tente em instantes.'}
   return ok;
 }
 /* form persistido */
-var FKEYS=['c-name','c-end','c-ref','c-troco','c-obs'];
+var FKEYS=['c-name','c-rua','c-num','c-comp','c-bairro','c-ref','c-troco','c-obs'];
 function saveForm(){try{var o={};FKEYS.forEach(function(k){o[k]=$('#'+k).value});o.mode=readForm().mode;o.pay=readForm().pay;localStorage.setItem(STORE+'-form',JSON.stringify(o))}catch(e){}}
 function loadForm(){
   try{
@@ -1000,7 +1171,7 @@ function openBuilder(id){
   var it=ITEMS[id];if(!it)return;
   var first=ALLPZ.filter(function(p){return p.id!==id})[0];
   var second=ALLPZ.filter(function(p){return p.id!==id&&p.id!==first.id})[0];
-  B={item:it,size:'g',n:1,f2:first.id,f3:second.id,borda:'none',cob:false,qty:1};
+  B={item:it,size:'g',n:1,f2:first.id,f3:second.id,borda:bordaSel,cob:false,qty:1};
   $('#pz-title').textContent='Pizza '+it.code+' · '+it.name;
   $('#pz-desc').textContent=it.desc;
   $('#pz-body').innerHTML=
@@ -1015,11 +1186,11 @@ function openBuilder(id){
    '<label class="field" id="pz-f2w"><span>2º sabor</span><select id="pz-f2">'+optionList([id])+'</select></label>'+
    '<label class="field" id="pz-f3w"><span>3º sabor</span><select id="pz-f3">'+optionList([id])+'</select></label></div>'+
    '<p class="mini" id="pz-hint"></p></div>'+
-   '<div class="grp" id="pz-obsg">'+[1,2,3].map(function(i){return '<label class="field" id="pz-ow'+i+'"><span id="pz-ol'+i+'">Observação</span><input id="pz-o'+i+'" maxlength="100" autocomplete="off" placeholder="Ex.: sem cebola"></label>'}).join('')+'</div>'+
+   '<div class="grp" id="pz-obsg">'+[1,2,3].map(function(i){return '<label class="field" id="pz-ow'+i+'"><span id="pz-ol'+i+'">Observação</span><input id="pz-o'+i+'" maxlength="100" autocomplete="off" placeholder="Ex.: '+(it.doce?'sem leite condensado':'sem cebola')+'"></label>'}).join('')+'</div>'+
    '<p class="mini">Adicional de ingrediente: + R$ 10,00 · 3 sabores: vale a maior + R$ 4,00. Escreva o adicional que deseja na observação.</p>'+
-   '<div class="grp"><h4>Borda · toque para adicionar ao carrinho</h4><div class="opts list">'+
-   BORDAS.map(function(b,i){return '<label class="opt"><input type="radio" name="pz-borda" value="'+b[0]+'"'+(i===0?' checked':'')+'><span><b>'+b[1]+'</b><em>'+(b[2]?'+ '+fmt(b[2]):'')+'</em></span></label>'}).join('')+'</div></div>';
+   '<p class="mini" id="pz-bnote"></p>';
   $('#pz-f2').value=B.f2;$('#pz-f3').value=B.f3;
+  $('#pz-bnote').textContent=bordaSel==='none'?'Sem borda recheada. Para escolher uma borda, use a faixa no topo da página.':'Borda escolhida: '+bordaInfo(bordaSel)[1]+' (+'+fmt(bordaInfo(bordaSel)[2])+').';
   updBuilder();
   showSheet($('#sh-pizza'));
   $('#pz-body').scrollTop=0;
@@ -1028,7 +1199,6 @@ function updBuilder(){
   var oldSize=B.size;
   B.size=($('input[name="pz-size"]:checked')||{}).value||'g';
   B.n=parseInt(($('input[name="pz-n"]:checked')||{}).value||'1',10);
-  B.borda=($('input[name="pz-borda"]:checked')||{}).value||'none';
   B.cob=false;
   B.f2=$('#pz-f2').value;B.f3=$('#pz-f3').value;
   if(B.n===3&&B.f2===B.f3){
@@ -1056,10 +1226,7 @@ $('#pz-body').addEventListener('input',function(e){
   updBuilder();
 });
 $('#pz-body').addEventListener('change',function(){if(B)updBuilder()});
-$('#pz-body').addEventListener('click',function(e){
-  if(!B)return;var lb=e.target.closest&&e.target.closest('label.opt');
-  if(lb&&lb.querySelector('input[name="pz-borda"]'))setTimeout(function(){$('#pz-add').click()},0);
-});
+
 $('#pz-minus').addEventListener('click',function(){if(B&&B.qty>1){B.qty--;updBuilder()}});
 $('#pz-plus').addEventListener('click',function(){if(B&&B.qty<20){B.qty++;updBuilder()}});
 $('#pz-add').addEventListener('click',function(){
@@ -1073,7 +1240,7 @@ $('#pz-add').addEventListener('click',function(){
     if(n===3)detail.push('3 sabores (acréscimo a confirmar)');
   var note=f.map(function(x,i){var v=($('#pz-o'+(i+1)).value||'').trim();if(!v)return '';return n>1?(n===2?'1/2 ':'1/3 ')+x.name+': '+v:v}).filter(Boolean).join(' | ');
   var key=['pz',B.size,f.map(function(x){return x.id}).join('+'),B.borda,B.cob?1:0,note].join('|');
-  addLine({key:key,kind:'pizza',title:'Pizza '+(B.size==='g'?'Grande':'Broto')+' · '+names,detail:detail,unit:unitPrice(),qty:B.qty,note:note});
+  addLine({key:key,doce:!!B.item.doce,kind:'pizza',title:'Pizza '+(B.size==='g'?'Grande':'Broto')+' · '+names,detail:detail,unit:unitPrice(),qty:B.qty,note:note});
   closeSheets();
   toast('Pizza adicionada ao carrinho');
 });
@@ -1118,15 +1285,24 @@ document.addEventListener('click',function(e){
 });
 $('#sh-cart').addEventListener('change',function(e){
   if(e.target.name==='c-gift'){gift=e.target.value;save()}
-  if(e.target.name==='c-mode'||e.target.name==='c-pay'){saveForm();renderCart()}
+  if(e.target.name==='c-mode'){saveForm();scheduleFee()}
+  else if(e.target.name==='c-pay'){saveForm();renderCart()}
 });
 $('#sh-cart').addEventListener('input',function(e){
   if(e.target.dataset&&e.target.dataset.lnote!==undefined){var ln=cart[+e.target.dataset.lnote];if(ln){ln.note=e.target.value.trim();save();refreshWa()}return}
+  if(['c-rua','c-num','c-bairro'].indexOf(e.target.id)>=0)scheduleFee();
+  if(e.target.id==='c-troco')renderCart();
   if(e.target.id&&e.target.id.indexOf('c-')===0){saveForm();refreshWa();e.target.closest('.field')&&e.target.closest('.field').classList.remove('bad')}
 });
+$('#tchips').addEventListener('click',function(e){
+  var b=e.target.closest('.tch');if(!b)return;
+  $('#c-troco').value=b.dataset.troco;saveForm();renderCart();
+  $('#f-troco').classList.remove('bad');
+});
+$('#pix-copy').addEventListener('click',function(){copyText(PIX_KEY)});
 $('#wa-send').addEventListener('click',function(e){
   if(!cart.length){e.preventDefault();toast('Adicione itens ao carrinho primeiro');return}
-  if(!validate()){e.preventDefault();toast('Preencha seu nome e o endereço');var bad=$('#ct-body .field.bad input, #ct-body .field.bad textarea');if(bad)bad.focus();return}
+  if(!validate()){e.preventDefault();toast(valMsg);var bad=$('#ct-body .field.bad input, #ct-body .field.bad textarea');if(bad)bad.focus();return}
   refreshWa();
 });
 $('#ct-copy').addEventListener('click',function(){
@@ -1211,7 +1387,7 @@ $('#rl-take').addEventListener('click',function(){
 
 /* ---------- WhatsApp do topo e boot ---------- */
 $('#wa-hero').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Gostaria de fazer um pedido.');
-load();loadForm();applySearch();refresh(false);setStatus();spy();
+load();loadForm();applySearch();refresh(false);setStatus();spy();scheduleFee();
 setInterval(function(){setStatus();refreshWa()},30000);
 })();
 </script>
