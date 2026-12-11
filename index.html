@@ -447,11 +447,11 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width
         </div>
       </div>
       <div class="pixbox" id="pixbox">
-        <h4>Pague com Pix</h4>
+        <h4 id="pix-h">Pague com Pix</h4>
         <b class="pixkey" id="pix-show"></b>
         <small id="pix-tit"></small>
         <button class="btn sec2" type="button" id="pix-copy">Copiar chave Pix</button>
-        <p class="mini">Para entrega, aguarde a confirmação com a taxa de entrega e o valor final antes de pagar no Pix. Depois envie o comprovante pelo WhatsApp.</p>
+        <p class="mini" id="pix-note"></p>
       </div>
       <div class="grp" id="f-troco" hidden>
         <h4>Precisa de troco?</h4>
@@ -514,12 +514,13 @@ var FICHA={
   tipo:'Pizzaria & Esfiharia', local:'Ricarte',
   lema:'Nós confiamos em Deus!!!',        /* deixe '' para não mostrar */
   wa:'5511983291978', waShow:'(11) 98329-1978', tel:'2280-6228',
-  endereco:'Rua Piraquara, 385', bairro:'Jd. Nordeste',
+  endereco:'Rua Piraquara, 385', bairro:'Jd. Nordeste', bairroCompleto:'Jardim Nordeste', origem:{lat:-23.5298,lon:-46.4844},
   enderecoCompleto:'Rua Piraquara, 385, Jardim Nordeste, São Paulo - SP, 03688-000, Brasil',
   pixTipo:'celular', pixChave:'11983291978', pixShow:'(11) 98329-1978', pixTitular:'Pizzaria Preferida LTDA · Banco do Brasil',
   pagamentos:'Dinheiro, cartão, Pix e VR benefícios',
   conf:10, entMin:40, entMax:50,           /* minutos: confirmação e entrega */
-  taxaPorDistancia:false,                  /* false = taxa a confirmar no WhatsApp; true = calcula pelo Google Maps */
+  taxaPorDistancia:true,                   /* true = calcula a taxa pela distância (mapa livre OpenStreetMap, ou Google se houver chave); false = sempre a confirmar */
+  fatorRota:1.3,                           /* a medida é em linha reta; multiplica para aproximar o caminho de carro */
   gmapsKey:'',                             /* chave do Google Maps (taxa por distância) */
   faixas:[[1.5,4],[2.5,5],[3.5,6],[4,7],[4.5,8],[6,10]], maxKm:6,
   /* horários: dia (0=domingo ... 6=sábado): [abre, fecha] em minutos; fecha acima de 1440 = passa da meia-noite */
@@ -987,13 +988,17 @@ function renderCart(){
     var anyAsk=cart.some(function(l){return l.ask});
     $('#ct-sum').innerHTML='<div><span>Subtotal</span><span>'+fmt(sub())+'</span></div>'+
       (anyAsk?'<div><small>Bebidas</small><small>valor a confirmar</small></div>':'')+
-      (readForm().mode==='entrega'?'<div><small>Taxa de entrega</small><small>'+((fee.state==='ok'||fee.state==='loading'||fee.state==='far')?feeTxt():'a confirmar (a partir de '+brl(FEE_MIN)+')')+'</small></div>':'')+
+      (readForm().mode==='entrega'?'<div><small>Taxa de entrega</small><small>'+((fee.state==='ok'||fee.state==='loading')?feeTxt():'a confirmar (a partir de '+brl(FEE_MIN)+')')+'</small></div>':'')+
       '<div class="t"><span>'+(fee.state==='ok'&&readForm().mode==='entrega'?(anyAsk?'Total com entrega, sem bebidas':'Total com entrega'):(anyAsk?'Total sem bebidas':'Total dos itens'))+'</span><span>'+fmt(readForm().mode==='entrega'?totalNow():sub())+'</span></div>';
   }
   var ent=readForm().mode==='entrega';
   $('#ct-adnote').hidden=!(cart.some(function(l){return l.kind==='pizza'}));$('#f-end').hidden=!ent;$('#f-ref').hidden=!ent;
   $('#f-troco').hidden=readForm().pay!=='Dinheiro';
   $('#pixbox').hidden=readForm().pay!=='PIX';
+  var pixLock=readForm().mode==='entrega'&&fee.state!=='ok';
+  ['pix-show','pix-tit','pix-copy'].forEach(function(id){$('#'+id).hidden=pixLock});
+  $('#pix-h').textContent=pixLock?'Pix: aguarde a confirmação':'Pague com Pix';
+  $('#pix-note').textContent=pixLock?'Não pague agora. Envie o pedido no WhatsApp: confirmamos a taxa de entrega e o valor total, e então passamos a chave Pix para o pagamento.':'Depois de pagar, envie o comprovante pelo WhatsApp.';
   var tv=($('#c-troco').value||'').trim();
   $$('#tchips .tch').forEach(function(b){b.classList.toggle('on',b.dataset.troco===tv)});
   renderFee();
@@ -1030,14 +1035,112 @@ function loadMaps(){
   });
   return mapsP;
 }
-function distKm(addr){
+function gDist(addr){
   return loadMaps().then(function(){return google.maps.importLibrary('routes')}).then(function(lib){
     return lib.Route.computeRoutes({origin:PIZZA_ADDR,destination:addr,travelMode:'DRIVING',fields:['distanceMeters']});
   }).then(function(res){
     if(!res||!res.routes||!res.routes.length||typeof res.routes[0].distanceMeters!=='number')throw new Error('sem rota');
-    return res.routes[0].distanceMeters/1000;
+    return {km:res.routes[0].distanceMeters/1000,prec:'num'};
   });
 }
+/* ---- OpenStreetMap (Nominatim): gratuito, sem chave ---- */
+var geoMem={}, geoLast=0, geoDead={};
+function geoWait(){var w=Math.max(0,geoLast+1100-Date.now());return new Promise(function(r){setTimeout(r,w)})}
+var jpN=0;
+function jsonp(u){
+  return new Promise(function(ok,no){
+    var cb='__geo'+(++jpN)+'_'+Date.now(), s=document.createElement('script'), done=false;
+    var end=function(){done=true;try{delete window[cb]}catch(e){window[cb]=undefined}if(s.parentNode)s.parentNode.removeChild(s)};
+    window[cb]=function(d){if(done)return;end();ok(d)};
+    s.onerror=function(){if(done)return;end();no(new Error('jsonp'))};
+    setTimeout(function(){if(done)return;end();no(new Error('jsonp tempo'))},9000);
+    s.src=u+'&json_callback='+cb;document.head.appendChild(s);
+  });
+}
+function viaNominatim(q){
+  return geoWait().then(function(){
+    geoLast=Date.now();
+    var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=br&accept-language=pt-BR&viewbox=-46.95,-23.30,-46.30,-23.90&bounded=1&q='+encodeURIComponent(q);
+    return fetch(u).then(function(r){if(!r.ok)throw new Error('mapa 1 respondeu '+r.status);return r.json()},function(){
+      return jsonp(u).catch(function(){throw new Error('mapa 1 sem acesso')});
+    });
+  }).then(function(a){
+    return (a&&a[0])?{lat:parseFloat(a[0].lat),lon:parseFloat(a[0].lon),house:!!(a[0].address&&a[0].address.house_number)}:null;
+  });
+}
+function viaPhoton(q){
+  var u='https://photon.komoot.io/api/?limit=1&bbox=-46.95,-23.90,-46.30,-23.30&q='+encodeURIComponent(q);
+  return fetch(u).then(function(r){if(!r.ok)throw new Error('mapa 2 respondeu '+r.status);return r.json()},function(){throw new Error('mapa 2 sem acesso')}).then(function(j){
+    var f=j&&j.features&&j.features[0];
+    return f?{lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],house:!!(f.properties&&f.properties.housenumber)}:null;
+  });
+}
+var PROV=[['n',viaNominatim],['p',viaPhoton]];
+function nominatim(q){
+  if(geoMem[q]!==undefined)return Promise.resolve(geoMem[q]);
+  var msgs=[], res=null, k=0;
+  function next(){
+    if(k>=PROV.length){
+      if(res===null&&msgs.length===PROV.length)throw new Error(msgs.join('; '));
+      return res;
+    }
+    var p=PROV[k++];
+    if(geoDead[p[0]])return next();
+    return p[1](q).then(function(o){
+      if(o)return o;
+      return next();
+    },function(e){
+      geoDead[p[0]]=1;msgs.push(e.message);return next();
+    });
+  }
+  return Promise.resolve().then(next).then(function(o){
+    if(!o&&Object.keys(geoDead).length===PROV.length)throw new Error('sem acesso ao serviço do mapa');
+    geoMem[q]=o||null;return o||null;
+  });
+}
+function hav(a,b){
+  var R=6371,t=function(x){return x*Math.PI/180};
+  var dl=t(b.lat-a.lat),dn=t(b.lon-a.lon);
+  var h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)*Math.sin(dn/2);
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function geoOrigin(){
+  if(FICHA.origem)return Promise.resolve(FICHA.origem);
+  try{var c=JSON.parse(localStorage.getItem(STORE+'-origem')||'null');if(c&&c.lat)return Promise.resolve(c)}catch(e){}
+  var rua0=FICHA.endereco.replace(/,\s*\d+.*$/,'');
+  return nominatim(PIZZA_ADDR).then(function(o){
+    return o||nominatim(rua0+', '+FICHA.bairroCompleto+', São Paulo, SP, Brasil');
+  }).then(function(o){
+    return o||nominatim(rua0+', São Paulo, SP, 03688-000, Brasil');
+  }).then(function(o){
+    return o||nominatim(FICHA.bairroCompleto+', São Paulo, SP, Brasil');
+  }).then(function(o){
+    if(!o)throw new Error('origem não encontrada');
+    try{localStorage.setItem(STORE+'-origem',JSON.stringify(o))}catch(e){}
+    return o;
+  });
+}
+function expand(s){
+  var m=[[/\bjd\.?\s/gi,'Jardim '],[/\bvl\.?\s/gi,'Vila '],[/\bpq\.?\s/gi,'Parque '],[/\bcj\.?\s/gi,'Conjunto '],[/\bres\.?\s/gi,'Residencial '],[/\bav\.?\s/gi,'Avenida '],[/\bestr\.?\s/gi,'Estrada '],[/\btv\.?\s/gi,'Travessa '],[/\bal\.?\s/gi,'Alameda '],[/^r\.?\s/i,'Rua '],[/\bdr\.?\s/gi,'Doutor '],[/\bprof\.?\s/gi,'Professor '],[/\bcel\.?\s/gi,'Coronel '],[/\bgal\.?\s/gi,'General '],[/\bpres\.?\s/gi,'Presidente '],[/\bs[rt]a?\.?\s/gi,function(x){return x}]];
+  m.forEach(function(p){s=s.replace(p[0],p[1])});
+  return s.replace(/\s+/g,' ').trim();
+}
+function osmDist(f){
+  var rua=expand(f.rua), bai=expand(f.bairro), base=rua+', ';
+  return geoOrigin().then(function(org){
+    return nominatim(base+f.num+', '+bai+', São Paulo, SP, Brasil').then(function(d){
+      if(d)return d;
+      return nominatim(base+bai+', São Paulo, SP, Brasil');
+    }).then(function(d){
+      if(d)return d;
+      return nominatim(f.num+' '+rua+', São Paulo, SP, Brasil');
+    }).then(function(d){
+      if(!d)throw new Error('endereço não encontrado');
+      return {km:hav(org,d)*(FICHA.fatorRota||1.3),prec:d.house?'num':'rua'};
+    });
+  });
+}
+function distKm(f){return GMAPS_KEY?gDist(f.dest):osmDist(f)}
 var feeT=null, feeTok=0;
 function scheduleFee(){
   var f=readForm();clearTimeout(feeT);feeTok++;
@@ -1048,34 +1151,34 @@ function scheduleFee(){
   feeT=setTimeout(function(){
     if(tok!==feeTok)return;
     fee={state:'loading',val:0,km:0,addr:f.dest};renderCart();
-    distKm(f.dest).then(function(km){
+    distKm(f).then(function(r){var km=r.km;
       if(tok!==feeTok)return;
       var v=km>MAX_KM?null:feeFor(km);
-      fee=v===null?{state:'far',val:0,km:km,addr:f.dest}:{state:'ok',val:v,km:km,addr:f.dest};
+      fee=v===null?{state:'far',val:0,km:km,addr:f.dest,prec:r.prec}:{state:'ok',val:v,km:km,addr:f.dest,prec:r.prec};
       renderCart();
     }).catch(function(err){
       if(window.console)console.warn('Taxa de entrega:',err);
       if(tok!==feeTok)return;
-      fee={state:'err',val:0,km:0,addr:f.dest};renderCart();
+      fee={state:'err',val:0,km:0,addr:f.dest,why:String(err&&err.message||err).slice(0,90)+' | v12 '+location.protocol.replace(':','')+' '+(navigator.onLine?'online':'offline')+' '+(location.host||'-').slice(0,40)};renderCart();
     });
   },900);
 }
 function feeTxt(){
   if(fee.state==='ok')return fmt(fee.val);
   if(fee.state==='loading')return 'calculando…';
-  if(fee.state==='far')return 'fora da área';
+  if(fee.state==='far')return 'a confirmar';
   return 'a confirmar';
 }
 function totalNow(){return sub()+(fee.state==='ok'?fee.val:0)}
 function renderFee(){
   var el=$('#fee-status');if(!el)return;
   var ent=readForm().mode==='entrega';
-  el.hidden=!ent||fee.state==='idle'||fee.state==='err';el.className='mini feest '+fee.state;
+  el.hidden=!ent||fee.state==='idle';el.className='mini feest '+fee.state;
   var t='';
   if(fee.state==='loading')t='Calculando a taxa de entrega…';
-  else if(fee.state==='ok')t='Distância aproximada: '+fmtKm(fee.km)+'. Taxa de entrega: '+fmt(fee.val)+'.';
-  else if(fee.state==='far')t='Não entregamos nesse endereço (mais de '+MAX_KM+' km, '+fmtKm(fee.km)+'). Escolha "Retirar aqui" ou confira o endereço.';
-  else if(fee.state==='err')t=GMAPS_KEY?'Não conseguimos calcular a taxa agora. Confira rua, número e bairro. Ela será confirmada no WhatsApp.':'O cálculo automático da taxa ainda não está ativado. A taxa será confirmada no WhatsApp.';
+  else if(fee.state==='ok')t='Distância estimada pelo mapa: '+fmtKm(fee.km)+'. Taxa de entrega: '+fmt(fee.val)+'.'+(fee.prec==='rua'?' (Não achamos o número no mapa; confirmamos no WhatsApp.)':' Confirmamos no WhatsApp.');
+  else if(fee.state==='far')t='Pelo mapa, esse endereço parece estar a mais de '+MAX_KM+' km. Vamos conferir a entrega com você no WhatsApp.';
+  else if(fee.state==='err')t='Não conseguimos calcular a taxa automaticamente'+(fee.why?' ('+fee.why+')':'')+'. Ela será confirmada no WhatsApp.';
   el.textContent=t;
 }
 function V(id){var e=$('#'+id);return e?(e.value||'').trim():''}
@@ -1104,8 +1207,9 @@ function buildMsg(){
   if(PR&&bigCount()>=PR.qtd){L.push('','*Brinde:* 1 '+PR.brinde+' '+gift+' (promoção '+PR.qtd+' pizzas grandes)')}
   L.push('','*Subtotal:* '+fmt(sub())+(cart.some(function(l){return l.ask})?' (sem as bebidas, a confirmar)':''));
   if(f.mode==='entrega'){
-    if(fee.state!=='ok')L.push('*Entrega:* taxa a confirmar (a partir de '+brl(FEE_MIN)+')');
-    if(fee.state==='ok'){L.push('*Taxa de entrega:* '+fmt(fee.val)+' (distância aproximada '+fmtKm(fee.km)+')');L.push('*Total com entrega:* '+fmt(totalNow())+(cart.some(function(l){return l.ask})?' (sem as bebidas, a confirmar)':''))}
+    if(fee.state==='far')L.push('*Entrega:* possivelmente acima de '+MAX_KM+' km (cerca de '+fmtKm(fee.km)+' pelo mapa). Conferir se atendemos');
+    else if(fee.state!=='ok')L.push('*Entrega:* taxa a confirmar (a partir de '+brl(FEE_MIN)+')');
+    if(fee.state==='ok'){L.push('*Taxa de entrega:* '+fmt(fee.val)+' (distância estimada '+fmtKm(fee.km)+(fee.prec==='rua'?', localizado só pela rua, conferir o número':'')+')');L.push('*Total com entrega:* '+fmt(totalNow())+(cart.some(function(l){return l.ask})?' (sem as bebidas, a confirmar)':''))}
   }
   else L.push('*Retirada no local*');
   L.push('');
@@ -1114,7 +1218,7 @@ function buildMsg(){
   if(f.mode==='entrega'&&f.ref)L.push('*Observação do endereço:* '+f.ref);
   var tro='';
   if(f.pay==='Dinheiro'&&f.troco)tro=f.troco==='Sem troco'?' (não precisa de troco)':' (troco para R$ '+f.troco+')';
-  L.push('*Pagamento:* '+(f.pay==='PIX'?'Pix':f.pay)+tro);
+  L.push('*Pagamento:* '+(f.pay==='PIX'?(f.mode==='entrega'&&fee.state!=='ok'?'Pix (pagar após confirmar a taxa de entrega)':'Pix'):f.pay)+tro);
   if(f.obs)L.push('*Observação do pedido:* '+f.obs);
   return L.join('\n');
 }
@@ -1137,7 +1241,6 @@ function validate(){
   var needTr=f.pay==='Dinheiro'&&!f.troco;
   $('#f-troco').classList.toggle('bad',needTr);
   if(needTr){ok=false;valMsg='Informe se precisa de troco'}
-  if(ok&&f.mode==='entrega'&&fee.state==='far'){ok=false;valMsg='Endereço fora da área de entrega. Escolha Retirar aqui.'}
   if(ok&&f.mode==='entrega'&&fee.state==='loading'){ok=false;valMsg='Calculando a taxa de entrega. Tente em instantes.'}
   return ok;
 }
